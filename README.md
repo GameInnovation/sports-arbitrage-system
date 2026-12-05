@@ -1,6 +1,8 @@
 # Sports Arbitrage System
 
-The author **designed and wrote the original project by hand, without AI-assisted development**. The multi-process architecture, football market parsers, team matching and cross-market calculations all come from that original work. AI assistance was used later for the 2026 archival restoration, documentation, privacy cleanup, synthetic fixtures and release preparation.
+**I originally designed and developed the entire system from scratch, by hand and without AI-assisted coding tools.** I built the multi-process architecture, the football market parsers, the team-matching logic and the cross-market calculations.
+
+In 2026, I used AI assistance to restore the project for my portfolio, update the documentation, remove private data, create synthetic fixtures and prepare this release.
 
 This Python portfolio archive brings together a calculator and four historical football odds collectors. The calculator runs offline on fictional data. The collector source illustrates how the system collected and normalized data from OPAP and Pinnacle.
 
