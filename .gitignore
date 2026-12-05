@@ -1,0 +1,55 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+# Packaging / binaries
+build/
+dist/
+*.exe
+*.dll
+*.pkl
+*.pickle
+*.spec
+# Local scraped data and runtime state
+.scrapy/
+data/
+jsons/
+temp_json_files/
+*.json
+!examples/synthetic/*.json
+*.db
+*.sqlite*
+*.log
+# Credentials and browser profiles
+.env
+.env.*
+*.env
+.netrc
+.npmrc
+.pypirc
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*credential*
+*profile*/
+*cookies*
+*password*
+*secret*
+stake_minimum_arb/
+# OS and temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+*.tmp
+*.bak

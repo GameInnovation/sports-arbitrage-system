@@ -1,0 +1,122 @@
+# ARCHIVED REFERENCE ONLY — live collection disabled.
+# from __future__ import print_function
+# # from bet_spider.spiders.pinnacle_both_teams_to_score import PinnacleFootballBothTeamsToScore
+# from bet_spider.spiders.pinnacle_football_live_sel import PinnacleFootballLiveSelSpider
+# from scrapy.crawler import CrawlerProcess # CrawlerRunner
+# from twisted.internet import reactor, threads # defer
+
+
+# if __name__ == '__main__':
+
+#     process = CrawlerProcess({
+#         'BOT_NAME': 'bet_spider',
+#         'SPIDER_MODULES': ['bet_spider.spiders'],
+#         'NEWSPIDER_MODULE': 'bet_spider.spiders',
+#         'USER_AGENT': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.102 Safari/537.36',
+#         'ROBOTSTXT_OBEY': 'True',
+#         'CONCURRENT_REQUESTS': 32,
+#         'CONCURRENT_REQUESTS_PER_DOMAIN': 32,
+#         'CONCURRENT_REQUESTS_PER_IP': 16,
+#         'AUTOTHROTTLE_ENABLED': True,
+#         'AUTOTHROTTLE_START_DELAY': 4,
+#         'AUTOTHROTTLE_MAX_DELAY': 60,
+#         'AUTOTHROTTLE_TARGET_CONCURRENCY': 1.0,
+#         'HTTPCACHE_IGNORE_HTTP_CODES': [],
+#         'DOWNLOADER_MIDDLEWARES': {
+#          'scrapy_selenium.SeleniumMiddleware': 800,
+#          'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware': 810
+#         },
+#         'SELENIUM_DRIVER_NAME': 'firefox',
+#         'SELENIUM_DRIVER_EXECUTABLE_PATH': r"geckodriver.exe",
+#         'SELENIUM_DRIVER_ARGUMENTS': ['-headless'], # '--headless' if using chrome instead of firefox
+#         'FEED': 'json',
+#         'FEED_EXPORT_ENCODING': 'utf-8'
+#         })
+
+
+#     def spider1():
+#         def _crawl(result, spider):
+#             deferred = process.crawl(spider)
+#             deferred.addCallback(_crawl, spider)
+#             return deferred
+
+#         _crawl(None, PinnacleFootballLiveSelSpider)
+#         process.start()
+
+
+#     # def spider2():
+#     #     def _crawl(result, spider):
+#     #         deferred = process.crawl(spider)
+#     #         deferred.addCallback(_crawl, spider)
+#     #         return deferred
+#     #
+#     #     _crawl(None, PinnacleFootballBothTeamsToScore)
+#     #     process.start()
+
+#     spider_1_pinnacle = threads.deferToThread(spider1)  # This is running in a non safe Thread outside Scrapy.
+#     spider_1_pinnacle.addCallback(spider1)
+#     reactor.run()
+
+import sys
+from pathlib import Path
+from scrapy.crawler import CrawlerProcess
+from selenium import webdriver
+
+BASE_DIR = Path(__file__).resolve().parent
+GECKODRIVER = BASE_DIR / "geckodriver.exe"
+
+
+def test_browser():
+    driver = webdriver.Firefox(
+        executable_path=str(GECKODRIVER)
+    )
+
+    try:
+        driver.get("about:blank")
+        print("Firefox / Selenium OK!")
+        input("Press Enter to close Firefox...")
+    finally:
+        driver.quit()
+
+
+def run_spider():
+    from bet_spider.spiders.pinnacle_football_live_sel import (
+        PinnacleFootballLiveSelSpider
+    )
+
+    process = CrawlerProcess({
+        'BOT_NAME': 'bet_spider',
+        'SPIDER_MODULES': ['bet_spider.spiders'],
+        'NEWSPIDER_MODULE': 'bet_spider.spiders',
+
+        'ROBOTSTXT_OBEY': True,
+
+        'CONCURRENT_REQUESTS': 1,
+        'CONCURRENT_REQUESTS_PER_DOMAIN': 1,
+        'CONCURRENT_REQUESTS_PER_IP': 1,
+
+        'AUTOTHROTTLE_ENABLED': True,
+        'AUTOTHROTTLE_START_DELAY': 4,
+        'AUTOTHROTTLE_MAX_DELAY': 60,
+        'AUTOTHROTTLE_TARGET_CONCURRENCY': 1.0,
+
+        'DOWNLOADER_MIDDLEWARES': {
+            'scrapy_selenium.SeleniumMiddleware': 800,
+            'scrapy.downloadermiddlewares.httpcompression.HttpCompressionMiddleware': 810
+        },
+
+        'SELENIUM_DRIVER_NAME': 'firefox',
+        'SELENIUM_DRIVER_EXECUTABLE_PATH': str(GECKODRIVER),
+        'SELENIUM_DRIVER_ARGUMENTS': [],
+        'FEED_EXPORT_ENCODING': 'utf-8'
+    })
+
+    process.crawl(PinnacleFootballLiveSelSpider)
+    process.start()
+
+
+if __name__ == "__main__":
+    if "--check" in sys.argv:
+        test_browser()
+    else:
+        run_spider()

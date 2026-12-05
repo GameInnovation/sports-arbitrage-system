@@ -1,0 +1,29 @@
+# Historical dependency snapshot; not a supported live runtime.
+scrapy==2.4.1
+selenium~=3.141.0
+itemadapter==0.2.0
+setuptools==50.3.2
+# twisted~=20.3.0
+# fake-useragent==0.1.11
+
+# pyinstaller ==4.1
+Gooey == 1.0.6
+scrapy-selenium == 0.0.7
+
+twisted==21.7.0
+fake-useragent==1.5.1
+pyOpenSSL==22.0.0
+cryptography==36.0.2
+service-identity==21.1.0
+urllib3==1.26.20
+
+# scrapy-splash == 0.7.2
+
+# scrapy==2.4.0
+# selenium~=3.141.0
+# itemadapter==0.1.1
+# setuptools==50.3.1
+# twisted~=20.3.0
+# pyinstaller == 4.1
+# Gooey == 1.0.6
+# scrapy-selenium == 0.0.7
